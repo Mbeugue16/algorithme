@@ -1,0 +1,34 @@
+ Algorithme AnalysePhrase          // Nom de l'algorithme
+
+  variables
+    caractere : Caractere         // Variable pour stocker un seul caractere lu a chaque etape
+    longueur, nbMots, nbVoyelles : Entier   // Variables compteurs pour mesurer la phrase
+ Debut
+    longueur ← 0                  // Initialisation du compteur de caracteres
+    nbMots ← 1                    // On suppose qu'il y a deja 1 mot au depart (le 1er mot)
+    nbVoyelles ← 0                // Initialisation du compteur de voyelles à 0
+
+    Lire(caractere)               // On lit le premier caractere de la phrase
+
+    TantQue caractere ≠ '.'       // Tant que le caractere lu n’est pas le point final
+        longueur ← longueur + 1   // On incremente le compteur de caracteres
+
+        // Verifier si c'est une voyelle
+        Si caractere ∈ {'a','e','i','o','u','y','A','E','I','O','U','Y'} Alors
+            nbVoyelles ← nbVoyelles + 1   // Si c’est une voyelle, on incremente nbVoyelles
+        FinSi
+
+        // Verifier si c'est un espace → donc un nouveau mot  
+        Si caractere = ' ' Alors
+            nbMots ← nbMots + 1           // Si on rencontre un espace, on incremente nbMots
+        FinSi
+
+        Lire(caractere)                   // Lire le caractère suivant dans la phrase
+    FinTantQue
+
+    // Quand on sort de la boucle, cela veut dire que le dernier caractere etait '.'
+
+    ecrire "Longueur de la phrase = ", longueur   // Afficher la longueur totale (sans le point)
+    ecrire "Nombre de mots = ", nbMots            // Afficher le nombre de mots comptes
+    ecrire "Nombre de voyelles = ", nbVoyelles    // Afficher le nombre de voyelles comptees
+ Fin
